@@ -4,7 +4,7 @@
   <title><![CDATA[Category: ai | HJ的技术杂谈]]></title>
   <link href="https://www.rowkey.cn/blog/categories/ai/atom.xml" rel="self"/>
   <link href="https://www.rowkey.cn/"/>
-  <updated>2026-09-29T12:56:41+00:00</updated>
+  <updated>2026-12-19T03:39:51+00:00</updated>
   <id>https://www.rowkey.cn/</id>
   <author>
     <name><![CDATA[HJ]]></name>
@@ -12,6 +12,202 @@
   </author>
   <generator uri="http://octopress.org/">Octopress</generator>
 
+  
+  <entry>
+    <title type="html"><![CDATA[模型进步是红利，组织交付是能力：火山 FORCE 大会 Agent 主题观察]]></title>
+    <link href="https://www.rowkey.cn/blog/2026/12/19/force-agent-from-models-to-delivery/"/>
+    <updated>2026-12-19T05:30:00+08:00</updated>
+    <id>https://www.rowkey.cn/blog/2026/12/19/force-agent-from-models-to-delivery</id>
+    <content type="html"><![CDATA[<p>参加 2026 火山 FORCE 原动力大会的 Agent 主题交流后，我记住了现场的一句话：<strong>模型的进步，是整个行业的红利；生产力的释放，是每一家企业自己的能力。</strong></p>
+
+<p>它恰好概括了这次交流中不断出现的问题：模型已经能写代码、查资料、生成页面，为什么企业依然很难把一次演示，变成持续可靠的业务交付？</p>
+
+<p>答案藏在模型之外：既有系统如何开放，业务知识如何维护，任务如何跨角色推进，执行环境如何配置，以及人怎样验收、放权和纠错。本文根据现场 PPT 照片与圆桌听记，按主题重新整理。现场提出的框架、案例展示和我自己的判断会分别表述，不把产品演示等同于规模化效果证明。</p>
+
+<!-- more -->
+
+
+<h2>一. 从“+AI”到智能原生，变化发生在工作方式里</h2>
+
+<p>现场用数字化、“+AI”和智能原生三个阶段讨论企业转型。</p>
+
+<p>数字化让业务进入系统；“+AI”让既有环节获得智能辅助；智能原生则进一步围绕人和 Agent 的组合，重新设计任务执行与协作。</p>
+
+<p>这是一种理解转型深度的框架，并非所有企业都要依次经过的标准路线。同一家公司里，不同部门、不同业务也可能处于不同阶段。</p>
+
+<p>对我来说，最有用的判断方式是观察一项真实工作：需求从哪里进入，信息怎样流转，谁拥有执行权限，发生变化后谁能及时知道，最后由谁确认完成。</p>
+
+<p>如果员工生成材料和代码的速度提高了，需求仍然要在多个岗位间反复解释，验收仍然依赖临时找人，那么组织层面的收益就可能被等待和返工抵消。</p>
+
+<p>现场把企业转型拆成两组能力：一组是技术与平台、数据与知识、安全可信；另一组是业务与应用、战略与文化、组织与治理。前一组提供能力，后一组决定这些能力怎样进入工作、产生价值。两组需要共同建设。</p>
+
+<h2>二. 存量系统焕新：让能力同时服务人和 Agent</h2>
+
+<p>一页 PPT 提出的方向是，让过去主要面向人的系统，能够同时被人和 Agent 使用。</p>
+
+<p>企业已经拥有 CRM、项目管理、产品资料和技术支持等系统。里面积累的流程、数据与行业经验，仍然是 Agent 工作的重要基础。</p>
+
+<p>过去，员工打开页面、切换系统、整理信息，再将结果交给下一位同事。未来，其中一部分能力可以通过 API、MCP、CLI 等方式提供给 Agent，让它在授权范围内完成查询、整理与推进。</p>
+
+<p>但接口接通之后，还有更难的工作：说明业务含义，并把约束放进执行路径。</p>
+
+<p>例如，“客户状态已更新”“合同已通过审核”“客户已确认方案”是不同的业务事实。Agent 能读到一个字段，不代表它能够准确判断下一步；能够调用修改接口，也不代表拥有修改任何对象的权限。</p>
+
+<p>因此，Agent Friendly 应当覆盖整个生产体系。</p>
+
+<ul>
+<li>文档能够被发现、理解和引用。</li>
+<li>代码仓库能够被理解、构建和运行。</li>
+<li>工具具备清晰输入输出，必要时支持预检、幂等与审计。</li>
+<li>测试能够执行，结果能够判断。</li>
+<li>构建、部署与回滚具备受控路径。</li>
+</ul>
+
+
+<p>这比增加一份提示词或接入几个工具更深入。目标是让 Agent 沿着真实任务取得信息、执行操作、验证结果并报告阻塞。</p>
+
+<h2>三. 数据与知识：让业务经验有语义、有责任、有更新</h2>
+
+<p>现场关于数据与知识体系的分享，把知识产生、加工、治理、应用和运营连成了一条链路，并用本体层组织业务概念、关系和规则。</p>
+
+<p>这提醒我：知识库建设很容易停在“文档已经上传”，实际困难却出现在任务执行时。</p>
+
+<p>同一个“客户”，在销售系统、合同系统和服务系统中可能对应不同对象；一个“已完成”，可能只表示当前节点结束，并不意味着整项任务完成。没有明确语义，更多资料反而可能增加歧义。</p>
+
+<p>企业需要维护的不只是文本，还包括业务术语、对象关系、数据来源、适用条件和更新责任。哪些内容可信、何时生效、由谁确认，都应当有依据。</p>
+
+<p>“数据飞轮 2.0”的分享还提出，数据消费者正在从员工扩展到 Agent，内容从结构化与半结构化扩展到多源多模态，使用方式也走向更持续的消费。这是现场提出的趋势框架，不能据此假设所有企业都需要同样的规模和频率。</p>
+
+<p>真正值得借鉴的是：当 Agent 开始持续使用知识，知识错误和过期的影响也会持续累积。知识运营必须成为运行体系的一部分。</p>
+
+<h2>四. 数字员工按产品治理，工程复杂度随任务选择</h2>
+
+<p>另一组分享提出：<strong>AI 长在流程里，数字员工按产品治理。</strong></p>
+
+<p>“长在流程里”意味着 Agent 对应真实业务节点：什么时候介入，读取什么资料，产出什么结果，交给谁继续处理。</p>
+
+<p>“按产品治理”意味着上线之后仍有负责人、使用范围、运行记录、效果评估和迭代安排。发生问题时，团队能够判断该修改知识、工具、流程，还是模型配置。</p>
+
+<p>这比给 Agent 一个岗位名称更重要。没有维护责任，数字员工很容易成为一个短期可用、长期无人负责的入口。</p>
+
+<p>现场也讨论了按任务复杂度选择工程路径。步骤稳定的工作可以固化为规则和工作流；需要理解资料与动态判断的部分再引入模型；跨角色、跨周期的任务则需要进一步管理状态、交接与异常。</p>
+
+<p>我的判断是，选择架构前应先回答四个问题：不确定性在哪里，哪些步骤能确定执行，哪些判断需要模型，哪些结果必须由人确认。答案清楚后，再决定是否需要多 Agent，以及需要多复杂的编排。</p>
+
+<h2>五. 从 AI Coding 到 DeliveryAI：让交接带着版本、产物和验收</h2>
+
+<p>产品经理的一天，是现场很有代表性的切入点。竞品、客户、PRD、研发进度与运营数据，分布在不同系统和沟通渠道里，需要不断收集与协调。</p>
+
+<p>AI Coding 加快了实现，却不会自动解决这些交接问题。现场提出的 DeliveryAI，把关注点扩展到完整交付，并强调：<strong>每次交接，都带着版本、产物和验收。</strong></p>
+
+<p>这意味着接收方要能回答：依据哪个版本工作，哪些事情已确认，已有产物在哪里，怎样验证，以及下一步由谁负责。</p>
+
+<p>其中一个具体实践，是用 Git 管理产品上下文。产品现状、需求、用户反馈、关键决策与规格发生变化后，可以关联到相应版本，再与服务代码和验证记录衔接。</p>
+
+<p>产品探索也被组织成“源码生成原型 → 评审驱动改稿 → 定版交付研发”。可运行原型让讨论更早落到实际体验，减少大家对同一段文字产生不同想象。</p>
+
+<p>但原型可运行，只代表验证了部分想法。接口契约、异常路径、权限、数据处理和上线条件，仍需后续工程验证。</p>
+
+<p>这套实践真正值得关注的，是把需求、实现与验收的依据连接起来，让 Agent 和不同角色能够接续同一项工作。</p>
+
+<h2>六. Task-Centric：按任务配置环境，按决策组织工作台</h2>
+
+<p>现场有一张图，对照了绑定个人的固定环境与围绕任务的动态环境。</p>
+
+<p>传统方式中，开发机、工具、权限和测试环境往往长期绑定个人。一个人同时推进多个任务时，容易出现资源争抢与配置冲突。</p>
+
+<p>面向任务的方式则强调独立环境、专属上下文、任务级授权，以及完成后释放资源。共享弹性资源池承接多个任务，任务之间保持必要隔离。</p>
+
+<p>当一个人委派多个 Agent 并行工作时，这种变化尤其重要。组织不能一边期待多任务并行，一边仍要求所有任务挤在同一套个人环境里。</p>
+
+<p>云沙箱案例体现了其中一段路径：客户描述定制需求，AI 生成页面与代码，沙箱启动预览环境，再由人确认效果。生成结果因此进入了可运行、可检查的工作面。不过，预览通过仍不等于完整业务验收通过。</p>
+
+<p>在人机交互侧，Workbench 试图围绕目标组织数据、流程与待办，让 Agent 持续收集和推进，将需要判断的事项送到相应负责人面前。</p>
+
+<p>这让“Agent 找人”有了实际意义：带着相关背景，在合适的节点找到有决策权的人。其价值应通过重复查询和催办是否减少来衡量，而非自动发出了多少消息。</p>
+
+<h2>七. 可信委托：人拍板，系统守边界，评测提供证据</h2>
+
+<p>Agent 承担更多执行之后，责任边界必须更加清楚。</p>
+
+<p>结合圆桌听记，预算、对外发布、品牌承诺、合规与重要业务决策，都需要明确放行责任。Agent 可以识别风险、准备方案，但是否接受风险，仍应由具备相应责任的人决定。</p>
+
+<p>工程系统则需要执行权限检查、保留记录、处理异常。不能只把边界写进提示词，然后期待模型每次都正确理解。</p>
+
+<p>测试也需要独立的依据。AI 生成代码、生成测试并宣布通过，可能共享同一个遗漏。Spec、关键异常场景、可执行测试与独立评审，应共同支撑质量判断。</p>
+
+<p>现场介绍的同任务对照方法很务实：准备真实业务任务与验收标准，让原方案和新方案执行，再比较质量、耗时、人工介入与返工。评价对象是合格结果，而不是演示是否流畅。</p>
+
+<p>运行洞察则解释问题发生在哪里：哪个节点耗时，哪些步骤反复失败，哪些任务误判完成，关键验收项是否遗漏。</p>
+
+<p>分享中的 Agent RSI，可以沿着“洞察 → 评测 → 改进 → 回归验证”理解。它提供持续改进的依据，并不保证系统会自动变好。每次修改后，仍要确认修复了什么，哪些关键能力不能退化。</p>
+
+<h2>八. 允许个体领先，但不能让组织重复探索</h2>
+
+<p>“眼高手动，先动带动后动”，是这批材料里另一个值得记住的表达。</p>
+
+<p>“眼高”对应专业深度、审美和判断力，知道什么值得做、什么算做好；“手动”对应深入实践、验证结果，并形成可复用的方法。</p>
+
+<p>组织推广可以沿着“先动 → 验证 → 沉淀 → 带动”展开。让有意愿的人先实践，用真实结果验证，再把经验转成 Skill、工具和工作方法，支持其他人使用。</p>
+
+<p>现场还有一句话：<strong>允许个体领先，但不能让组织重复探索。</strong></p>
+
+<p>这也是人才与绩效调整的重要方向。先锋员工的价值不仅在于自己完成更多任务，还在于为团队留下了什么；管理者的价值也不仅在于协调进度，还在于明确目标、风险、资源和责任。</p>
+
+<p>至于组织层级应该怎样变化，不能从一次分享推导出统一答案。可以减少重复转述与催办，但专业判断、质量治理和业务责任仍然需要有人承担。</p>
+
+<h2>九. 把转型落到一条能够验收的任务上</h2>
+
+<p>现场材料最后给出了四项能力，我认为可以作为企业自查的入口：</p>
+
+<table>
+<thead>
+<tr>
+<th> 能力 </th>
+<th> 需要回答的问题 </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td> Agent Friendly </td>
+<td> 资料、系统与工具，是否允许 Agent 在受控范围内完成工作？ </td>
+</tr>
+<tr>
+<td> Task-Centric Environment </td>
+<td> 上下文、环境和交接，是否支持一项任务持续推进？ </td>
+</tr>
+<tr>
+<td> Trusted Delegation </td>
+<td> 权限、证据、异常处理与验收，是否支持逐步放权？ </td>
+</tr>
+<tr>
+<td> Human Capability </td>
+<td> 人是否具备判断能力，经验是否能够沉淀和复用？ </td>
+</tr>
+</tbody>
+</table>
+
+
+<p>实践时，可以先选一类重复发生、结果可验收、风险可控制的任务，建立最小闭环。</p>
+
+<ol>
+<li>记录现有交付周期、质量问题与人工投入，形成比较基线。</li>
+<li>明确任务输入、业务语义、输出、负责人和验收条件。</li>
+<li>提供必要工具、任务环境与最小权限，并设置暂停和人工介入条件。</li>
+<li>保存版本、产物、测试结果与交接记录，用同任务对照验证收益。</li>
+<li>将失败案例加入回归集，把有效做法沉淀为共享能力，再决定扩大、调整或暂停。</li>
+</ol>
+
+
+<p>Token、调用量和生成数量可以帮助观察投入，但最终仍需核算完成一项合格任务的总成本，包括模型、环境、知识维护、人工审核和返工。</p>
+
+<p>这次大会给我的启发，是企业已经开始认真讨论如何承接模型能力。系统可调用、知识可理解、任务可接续、结果可验收，这些工作不会随着模型升级自动完成，却决定了模型红利能否转化为企业自己的能力。</p>
+
+<hr />
+
+<p><strong>资料说明</strong>：本文依据本人参加 2026 火山 FORCE 原动力大会 Agent 主题交流时拍摄的 PPT 与圆桌听记整理，材料包含议程标注为 12 月 17 日的“AI 云原生 CXO 闭门会”。文章按主题重组，不代表单一嘉宾发言实录。产品名沿用现场展示；案例仅用于说明建设思路，未将未核实的效率数字作为普遍结论。四项能力框架及文中明确标注的现场表述来自会议材料，其余分析与落地建议为个人理解。</p>
+]]></content>
+  </entry>
   
   <entry>
     <title type="html"><![CDATA[从 AI 编码到团队交付：企业 AI-Native 的落地路径]]></title>
@@ -1391,142 +1587,6 @@ return results.map(item =&gt; extractWhatMatters(item))
 
 
 <p>打破幻想，扎实建设基础设施，才能真正拥抱 AI Native 的时代。</p>
-]]></content>
-  </entry>
-  
-  <entry>
-    <title type="html"><![CDATA[AI大事记@2026H1]]></title>
-    <link href="https://www.rowkey.cn/blog/2026/07/05/ai-2026-h1/"/>
-    <updated>2026-07-05T10:00:00+08:00</updated>
-    <id>https://www.rowkey.cn/blog/2026/07/05/ai-2026-h1</id>
-    <content type="html"><![CDATA[<p>2026 年上半年，AI 的演进明显从“单点能力竞赛”转向“完整工作能力竞赛”：模型开始统一推理、编程、多模态和工具调用，Agent 从演示走进真实工作流，图像与视频生成也在加速进入生产链路。</p>
-
-<p>概括总结一下 2026 年上半年的关键 AI 事件。</p>
-
-<!-- more -->
-
-
-<table>
-<thead>
-<tr>
-<th style="text-align:left;"> 时间 </th>
-<th style="text-align:left;"> 事项 </th>
-<th style="text-align:left;"> 备注 </th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left;"> <strong>2026.06.30</strong> </td>
-<td style="text-align:left;"> <strong>Anthropic Claude Sonnet 5</strong> </td>
-<td style="text-align:left;"> 面向日常 Agent 的主力模型升级，增强规划、浏览器与终端工具调用、编程和知识工作能力。官方定位接近 Opus 4.8，但价格更低，并成为 Free、Pro 用户的默认模型。 </td>
-</tr>
-<tr>
-<td style="text-align:left;"> <strong>2026.06.30</strong> </td>
-<td style="text-align:left;"> <strong>Anthropic Claude Science（Beta）</strong> </td>
-<td style="text-align:left;"> 推出面向科研场景的 AI 工作台，整合文献、代码、科学工具和计算资源，图表与结果可追溯到生成代码及运行环境。 </td>
-</tr>
-<tr>
-<td style="text-align:left;"> <strong>2026.06.09</strong> </td>
-<td style="text-align:left;"> <strong>Anthropic Claude Fable 5 / Mythos 5</strong> </td>
-<td style="text-align:left;"> 新增 Mythos 级模型：Fable 面向一般使用并强化安全防护，Mythos 面向可信网络防御计划。软件工程、知识工作、视觉理解与科研能力继续增强。 </td>
-</tr>
-<tr>
-<td style="text-align:left;"> <strong>2026.05.28</strong> </td>
-<td style="text-align:left;"> <strong>Anthropic Claude Opus 4.8</strong><br><strong>Claude Code Dynamic Workflows</strong> </td>
-<td style="text-align:left;"> Opus 继续提升编程、工具调用与协作可靠性；Claude Code 同时推出 Dynamic Workflows 研究预览，可组织大量并行子 Agent 处理复杂任务。 </td>
-</tr>
-<tr>
-<td style="text-align:left;"> <strong>2026.05.19</strong> </td>
-<td style="text-align:left;"> <strong>Google Gemini 3.5 Flash</strong><br><strong>Gemini Spark</strong> </td>
-<td style="text-align:left;"> Google I/O 发布新一代 Agent 主力模型，强化长程编程、工具协作和多模态理解。Gemini Spark 则展示了全天候个人 Agent 的产品方向。 </td>
-</tr>
-<tr>
-<td style="text-align:left;"> <strong>2026.04.28</strong> </td>
-<td style="text-align:left;"> <strong>Anthropic Claude for Creative Work</strong> </td>
-<td style="text-align:left;"> 新增 Adobe、Blender、Autodesk Fusion、SketchUp、Ableton 等创意工具连接器，让 Claude 直接参与设计、3D、音视频与批量制作流程。 </td>
-</tr>
-<tr>
-<td style="text-align:left;"> <strong>2026.04.24</strong> </td>
-<td style="text-align:left;"> <strong>DeepSeek V4 预览版</strong> </td>
-<td style="text-align:left;"> 发布 V4-Pro 与 V4-Flash 两条产品线，主打 1M 上下文、开源与低成本，继续冲击闭源模型的价格体系。 </td>
-</tr>
-<tr>
-<td style="text-align:left;"> <strong>2026.04.23</strong> </td>
-<td style="text-align:left;"> <strong>OpenAI GPT-5.5</strong> </td>
-<td style="text-align:left;"> 主打真实工作场景，覆盖代码、联网研究、数据分析、文档与表格制作，以及跨软件执行；次日补充开放 API。 </td>
-</tr>
-<tr>
-<td style="text-align:left;"> <strong>2026.04.21</strong> </td>
-<td style="text-align:left;"> <strong>OpenAI ChatGPT Images 2.0</strong><br><strong>GPT-Image-Gen-2</strong> </td>
-<td style="text-align:left;"> 新一代图像生成模型重点增强多语言文字渲染、版式、漫画、海报、信息图、真实感与复杂视觉表达。 </td>
-</tr>
-<tr>
-<td style="text-align:left;"> <strong>2026.04.16</strong> </td>
-<td style="text-align:left;"> <strong>Anthropic Claude Opus 4.7</strong> </td>
-<td style="text-align:left;"> 强化复杂代码、长任务、视觉理解，以及文档、幻灯片和界面生成能力，同时引入更严格的网络安全使用限制。 </td>
-</tr>
-<tr>
-<td style="text-align:left;"> <strong>2026.03.05</strong> </td>
-<td style="text-align:left;"> <strong>OpenAI GPT-5.4</strong> </td>
-<td style="text-align:left;"> 将 GPT-5.3-Codex 的编程与电脑操作能力并入主线模型，支持 1M 上下文，明显增强办公文档、表格、演示、工具调用与 Computer Use。 </td>
-</tr>
-<tr>
-<td style="text-align:left;"> <strong>2026.03.03</strong> </td>
-<td style="text-align:left;"> <strong>Google Gemini 3.1 Flash-Lite</strong> </td>
-<td style="text-align:left;"> 面向大规模调用的低成本模型，重点优化高吞吐、低价格和实用智能。 </td>
-</tr>
-<tr>
-<td style="text-align:left;"> <strong>2026.02.26</strong> </td>
-<td style="text-align:left;"> <strong>Google Nano Banana 2</strong><br><em>(aka Gemini 3.1 Flash Image)</em> </td>
-<td style="text-align:left;"> 将 Nano Banana Pro 的图像质量、世界知识和编辑能力下放到 Flash 速度，定位为高质量图片生成与编辑的快速版本。 </td>
-</tr>
-<tr>
-<td style="text-align:left;"> <strong>2026.02.19</strong> </td>
-<td style="text-align:left;"> <strong>Google Gemini 3.1 Pro</strong> </td>
-<td style="text-align:left;"> Gemini 3 系列主力模型升级，继续增强复杂推理、Agent 工作流、可视化与前端生成能力。 </td>
-</tr>
-<tr>
-<td style="text-align:left;"> <strong>2026.02.17</strong> </td>
-<td style="text-align:left;"> <strong>Anthropic Claude Sonnet 4.6</strong> </td>
-<td style="text-align:left;"> Sonnet 系列大升级，提供 1M 上下文 Beta，增强代码、电脑操作、长上下文推理、Agent 规划和知识工作能力。 </td>
-</tr>
-<tr>
-<td style="text-align:left;"> <strong>2026.02.12</strong> </td>
-<td style="text-align:left;"> <strong>字节 Seedance 2.0</strong> </td>
-<td style="text-align:left;"> 新一代视频创作模型，统一音视频生成，支持文本、图片、音频和视频等多模态输入。视频模型的竞争进一步进入“音画一体”阶段。 </td>
-</tr>
-<tr>
-<td style="text-align:left;"> <strong>2026.02.05</strong> </td>
-<td style="text-align:left;"> <strong>OpenAI GPT-5.3-Codex</strong> </td>
-<td style="text-align:left;"> Codex 从“辅助写代码”继续走向“电脑上的通用工作 Agent”，增强长任务、终端、调试、部署和研究工具链能力。 </td>
-</tr>
-</tbody>
-</table>
-
-
-<h2>半年观察</h2>
-
-<h3>1. 编程模型与通用模型正在合流</h3>
-
-<p>GPT-5.3-Codex 到 GPT-5.4 的演进很有代表性：编程、终端操作、工具调用和 Computer Use 不再只是专用模型的附加能力，而是逐渐并入通用主线模型。模型的衡量标准，也从回答一道题转向能否在真实环境中持续完成一项工作。</p>
-
-<h3>2. Agent 的竞争焦点转向工作流</h3>
-
-<p>Claude Code Dynamic Workflows、Gemini Spark，以及各家模型不断增强的浏览器和终端能力，共同说明 Agent 已经进入工程化阶段。上下文长度和单次推理成绩仍然重要，但任务拆解、工具协作、长时间运行、结果校验和失败恢复，正在成为决定实际体验的关键。</p>
-
-<h3>3. 多模态开始接管专业生产链路</h3>
-
-<p>Nano Banana 2、GPT-Image-Gen-2 和 Seedance 2.0 分别推动图片编辑、视觉表达与音视频联合生成。与此同时，Claude 通过连接 Adobe、Blender、Fusion 和 Ableton 等工具进入专业创作环境。多模态模型不再只负责“生成一个作品”，而是开始参与素材理解、编辑和交付的完整流程。</p>
-
-<h3>4. 模型分层更加清晰</h3>
-
-<p>2026 年上半年，各家都在同时经营旗舰模型、高性价比模型和受控专业模型。Pro、Sonnet、Flash、Lite、Fable、Mythos 等不同定位背后，是同一个趋势：企业不再只选“最强模型”，而是根据任务难度、延迟、成本和安全边界动态选择模型。</p>
-
-<h2>小结</h2>
-
-<p>如果说 2025 年的关键词是推理模型、多模态和 Agent 的集中爆发，那么 2026 年上半年更像是这些能力的汇合：模型正在成为一个能读懂环境、调用工具、组织任务并交付结果的工作系统。</p>
-
-<p>下半年的竞争重点，也会从“谁又刷新了榜单”，进一步转向“谁能用更低成本、更稳定地完成真实任务”。</p>
 ]]></content>
   </entry>
   
