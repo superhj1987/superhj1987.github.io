@@ -14,8 +14,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/es5-shim/4.5.7/es5-sham.min.js"></script>
     <![endif]-->
   
-  <meta name="description" content="Agent 落地不靠更强模型：后端团队先补这 4 个治理动作 最近一轮知识库信息放在一起看，结论很清楚：
-Agent 已经从“能不能做”进入“能不能稳定做、持续做、规模做”。 真正决定成败的，不是模型上限，而是工程治理下限。 很多团队现在都能把 Agent 跑起来：接 IM、调工具、跑自动化流程 &hellip;">
+  <meta name="description" content="OpenClaw Gateway 三种对外接口怎么选？ 很多团队在接 OpenClaw Gateway 时，第一反应是：到底该用哪个接口？ 答案不是“哪个更新就用哪个”，而是看你的目标：是先把能力接入，还是把系统做成可控、可观测、可治理的平台。 如果你只记一条：Chat Completions &hellip;">
   
 
   <meta name="HandheldFriendly" content="True">
@@ -123,6 +122,58 @@ Agent 已经从“能不能做”进入“能不能稳定做、持续做、规�
 			  <div class="col-8" id="main">
     <div class="res-cons">
     
+    
+    
+      <article class="post">
+        
+  <header>
+    
+      <h2 class="post-title"><a href="/blog/2026/03/24/openclaw-gateway-protocol-comparison/">OpenClaw Gateway 三种对外接口怎么选？</a></h2>
+    
+    
+      <p class="post-meta">
+        
+
+
+
+
+
+
+
+
+  
+
+
+<time datetime="2026-03-24T16:36:02+08:00" pubdate data-updated="true"></time>
+        
+        
+      </p>
+    
+  </header>
+
+
+  <div class="post-content"><p>很多团队在接 OpenClaw Gateway 时，第一反应是：到底该用哪个接口？</p>
+
+<p>答案不是“哪个更新就用哪个”，而是看你的目标：是先把能力接入，还是把系统做成可控、可观测、可治理的平台。</p>
+
+<p>如果你只记一条：<strong>Chat Completions 适合快接入，OpenResponses 适合复杂编排，Gateway WS 适合平台控制面。</strong></p>
+
+<p>本文按工程落地视角，把三种协议放到同一张决策图里讲清楚。</p>
+
+<p>先明确一个问题：同一个 Gateway 为什么要提供三种接口？</p>
+
+<p>这是“分层设计”而不是“重复造轮子”——兼容层负责接入效率，原生协议负责控制力与系统治理。</p>
+
+</div>
+  
+  
+    <footer>
+      <a rel="full-article" href="/blog/2026/03/24/openclaw-gateway-protocol-comparison/">继续阅读 &rarr;</a>
+    </footer>
+  
+
+
+      </article>
     
     
       <article class="post">
@@ -524,49 +575,6 @@ Agent 已经从“能不能做”进入“能不能稳定做、持续做、规�
 
       </article>
     
-    
-      <article class="post">
-        
-  <header>
-    
-      <h2 class="post-title"><a href="/blog/2024/04/08/codertocto/">CTO都必须是程序员出身吗？为什么架构师做不了CTO？</a></h2>
-    
-    
-      <p class="post-meta">
-        
-
-
-
-
-
-
-
-
-  
-
-
-<time datetime="2024-04-08T19:29:34+08:00" pubdate data-updated="true"></time>
-        
-        
-      </p>
-    
-  </header>
-
-
-  <div class="post-content"><p>这是来自Quora上的一个问题：<a href="https://www.quora.com/Is-it-required-to-be-a-developer-coder-to-become-a-CTO-Why-cant-an-architect-become-a-CTO">Is it required to be a developer/coder to become a CTO? Why can&rsquo;t an architect become a CTO.</a>
-下面是里面的最佳答案。自己比较认同其中的观点，CTO确实是需要有编程背景的，而真正意义上的软件架构师也是具有编程背景的，所以也是可以成为CTO的。</p>
-
-</div>
-  
-  
-    <footer>
-      <a rel="full-article" href="/blog/2024/04/08/codertocto/">继续阅读 &rarr;</a>
-    </footer>
-  
-
-
-      </article>
-    
       <div class="page-navigator">
         
         <a href="/" class="prev">←上一页</a>
@@ -640,6 +648,10 @@ Agent 已经从“能不能做”进入“能不能稳定做、持续做、规�
 	<ul class="widget-list">
 		
      	<li>
+      	  <a href="/blog/2027/01/01/ai-native-builder-and-seller/">推翻我半年前的方案：彻底的 AI-Native，公司只剩 Builder 和 Seller</a>
+      	</li>
+    	
+     	<li>
       	  <a href="/blog/2026/12/19/force-agent-from-models-to-delivery/">模型进步是红利，组织交付是能力：火山 FORCE 大会 Agent 主题观察</a>
       	</li>
     	
@@ -673,10 +685,6 @@ Agent 已经从“能不能做”进入“能不能稳定做、持续做、规�
     	
      	<li>
       	  <a href="/blog/2026/03/31/ai-agent-engineering-depth/">AI Agent 正在进入工程化深水区：从代码模型、生产框架到多智能体协作协议</a>
-      	</li>
-    	
-     	<li>
-      	  <a href="/blog/2026/03/24/openclaw-gateway-protocol-comparison/">OpenClaw Gateway 三种对外接口怎么选？</a>
       	</li>
     	
 	</ul>

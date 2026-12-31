@@ -14,7 +14,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/es5-shim/4.5.7/es5-sham.min.js"></script>
     <![endif]-->
   
-  <meta name="description" content="模型进步是红利，组织交付是能力：火山 FORCE 大会 Agent 主题观察 前两天参加了 2026 火山 FORCE 原动力大会，主要听了第二天 Agent 主题的一系列分享、论坛和闭门会。现场有一句话让我印象很深：模型的进步，是整个行业的红利；生产力的释放，是每一家企业自己的能力。 &hellip;">
+  <meta name="description" content="推翻我半年前的方案：彻底的 AI-Native，公司只剩 Builder 和 Seller 去年 9 月，我写过一篇关于企业 AI-Native 落地的文章，里面花了不少篇幅讲 SDD（规格驱动开发）和基于钉钉群的需求流转：产品确认规格后群里 @ 研发，研发交付版本和证据后群里 @ QA &hellip;">
   
 
   <meta name="HandheldFriendly" content="True">
@@ -122,6 +122,52 @@
 			  <div class="col-8" id="main">
     <div class="res-cons">
     
+    
+    
+      <article class="post">
+        
+  <header>
+    
+      <h2 class="post-title"><a href="/blog/2027/01/01/ai-native-builder-and-seller/">推翻我半年前的方案：彻底的 AI-Native，公司只剩 Builder 和 Seller</a></h2>
+    
+    
+      <p class="post-meta">
+        
+
+
+
+
+
+
+
+
+  
+
+
+<time datetime="2027-01-01T00:40:00+08:00" pubdate data-updated="true"></time>
+        
+        
+      </p>
+    
+  </header>
+
+
+  <div class="post-content"><p>去年 9 月，我写过一篇关于企业 AI-Native 落地的文章，里面花了不少篇幅讲 SDD（规格驱动开发）和基于钉钉群的需求流转：产品确认规格后群里 @ 研发，研发交付版本和证据后群里 @ QA 和产品验收。</p>
+
+<p>当时我觉得这套链路已经足够工程化。但最近继续往深里想，我对 AI-Native 的认知发生了一次不小的变化：<strong>用钉钉群把需求流转得再顺滑，本质上还是在修补旧流水线，远远不够 Native 得彻底。</strong></p>
+
+<p>更进一步的演进，不是优化产品、设计、研发、测试之间的交接效率，而是直接取消这层职能划分——产研不再拆成多个接力岗位，只保留 <strong>Builder</strong> 一种角色；放大到整个公司，最终形态会收敛为两种角色：<strong>Builder + Seller</strong>。</p>
+
+</div>
+  
+  
+    <footer>
+      <a rel="full-article" href="/blog/2027/01/01/ai-native-builder-and-seller/">继续阅读 &rarr;</a>
+    </footer>
+  
+
+
+      </article>
     
     
       <article class="post">
@@ -583,58 +629,6 @@
 
       </article>
     
-    
-      <article class="post">
-        
-  <header>
-    
-      <h2 class="post-title"><a href="/blog/2026/03/24/openclaw-gateway-protocol-comparison/">OpenClaw Gateway 三种对外接口怎么选？</a></h2>
-    
-    
-      <p class="post-meta">
-        
-
-
-
-
-
-
-
-
-  
-
-
-<time datetime="2026-03-24T16:36:02+08:00" pubdate data-updated="true"></time>
-        
-        
-      </p>
-    
-  </header>
-
-
-  <div class="post-content"><p>很多团队在接 OpenClaw Gateway 时，第一反应是：到底该用哪个接口？</p>
-
-<p>答案不是“哪个更新就用哪个”，而是看你的目标：是先把能力接入，还是把系统做成可控、可观测、可治理的平台。</p>
-
-<p>如果你只记一条：<strong>Chat Completions 适合快接入，OpenResponses 适合复杂编排，Gateway WS 适合平台控制面。</strong></p>
-
-<p>本文按工程落地视角，把三种协议放到同一张决策图里讲清楚。</p>
-
-<p>先明确一个问题：同一个 Gateway 为什么要提供三种接口？</p>
-
-<p>这是“分层设计”而不是“重复造轮子”——兼容层负责接入效率，原生协议负责控制力与系统治理。</p>
-
-</div>
-  
-  
-    <footer>
-      <a rel="full-article" href="/blog/2026/03/24/openclaw-gateway-protocol-comparison/">继续阅读 &rarr;</a>
-    </footer>
-  
-
-
-      </article>
-    
       <div class="page-navigator">
         
         
@@ -706,6 +700,10 @@
 	<ul class="widget-list">
 		
      	<li>
+      	  <a href="/blog/2027/01/01/ai-native-builder-and-seller/">推翻我半年前的方案：彻底的 AI-Native，公司只剩 Builder 和 Seller</a>
+      	</li>
+    	
+     	<li>
       	  <a href="/blog/2026/12/19/force-agent-from-models-to-delivery/">模型进步是红利，组织交付是能力：火山 FORCE 大会 Agent 主题观察</a>
       	</li>
     	
@@ -739,10 +737,6 @@
     	
      	<li>
       	  <a href="/blog/2026/03/31/ai-agent-engineering-depth/">AI Agent 正在进入工程化深水区：从代码模型、生产框架到多智能体协作协议</a>
-      	</li>
-    	
-     	<li>
-      	  <a href="/blog/2026/03/24/openclaw-gateway-protocol-comparison/">OpenClaw Gateway 三种对外接口怎么选？</a>
       	</li>
     	
 	</ul>

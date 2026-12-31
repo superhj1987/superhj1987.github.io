@@ -4,7 +4,7 @@
   <title><![CDATA[Category: ai | HJ的技术杂谈]]></title>
   <link href="https://www.rowkey.cn/blog/categories/ai/atom.xml" rel="self"/>
   <link href="https://www.rowkey.cn/"/>
-  <updated>2026-12-19T04:00:01+00:00</updated>
+  <updated>2026-12-31T16:40:55+00:00</updated>
   <id>https://www.rowkey.cn/</id>
   <author>
     <name><![CDATA[HJ]]></name>
@@ -12,6 +12,142 @@
   </author>
   <generator uri="http://octopress.org/">Octopress</generator>
 
+  
+  <entry>
+    <title type="html"><![CDATA[推翻我半年前的方案：彻底的 AI-Native，公司只剩 Builder 和 Seller]]></title>
+    <link href="https://www.rowkey.cn/blog/2027/01/01/ai-native-builder-and-seller/"/>
+    <updated>2027-01-01T00:40:00+08:00</updated>
+    <id>https://www.rowkey.cn/blog/2027/01/01/ai-native-builder-and-seller</id>
+    <content type="html"><![CDATA[<p>去年 9 月，我写过一篇关于企业 AI-Native 落地的文章，里面花了不少篇幅讲 SDD（规格驱动开发）和基于钉钉群的需求流转：产品确认规格后群里 @ 研发，研发交付版本和证据后群里 @ QA 和产品验收。</p>
+
+<p>当时我觉得这套链路已经足够工程化。但最近继续往深里想，我对 AI-Native 的认知发生了一次不小的变化：<strong>用钉钉群把需求流转得再顺滑，本质上还是在修补旧流水线，远远不够 Native 得彻底。</strong></p>
+
+<p>更进一步的演进，不是优化产品、设计、研发、测试之间的交接效率，而是直接取消这层职能划分——产研不再拆成多个接力岗位，只保留 <strong>Builder</strong> 一种角色；放大到整个公司，最终形态会收敛为两种角色：<strong>Builder + Seller</strong>。</p>
+
+<!-- more -->
+
+
+<h2>一. 为什么“优化交接”只是过渡态？</h2>
+
+<p>回顾传统软件研发的损耗，真正拖慢交付的往往不是写代码本身，而是跨角色的交接：</p>
+
+<ul>
+<li>产品经理把业务想法压缩成文档，交给设计；</li>
+<li>设计师理解一遍做成稿，交给研发；</li>
+<li>研发拆解成技术方案写代码，交给测试；</li>
+<li>测试发现边界问题退回，产品验收发现理解偏差再返工。</li>
+</ul>
+
+
+<p>过去我们引入 SDD、版本化上下文和钉钉群节点通知，确实能把“扯皮”和“信息丢失”压低不少。但它有一个没有动摇的前提：<strong>默认一件完整的事，仍然必须拆成四五段，交给四五个岗位接力完成。</strong></p>
+
+<p>只要接力还在，排期等待、上下文切换、优先级错位就一定会存在。你把交接通知做得再精准，也只是在给旧时代的装配线抹润滑油。</p>
+
+<p>当 AI 已经能够辅助完成原型、视觉、前后端实现、自动化测试和发布脚本时，我们必须反过来问一个问题：既然单个人借助 Agent 就能走完全链路，为什么还要维持按工种切分的部门墙？</p>
+
+<h2>二. 产研合一：从多岗位接力，收敛为单一 Builder</h2>
+
+<p>在更彻底的 AI-Native 组织里，产研侧不再区分产品经理、UI 设计师、前端、后端、测试和运维，而是统一收敛为 <strong>Builder</strong>。</p>
+
+<p>一个 Builder 面对一个明确的业务需求，端到端负责它的完整生命周期：</p>
+
+<ul>
+<li>理解业务目标，定义需求范围与验收标准；</li>
+<li>做出可交互原型并确定交互与界面；</li>
+<li>调度 Agent 完成编码实现与接口联调；</li>
+<li>执行自动化测试与独立验证；</li>
+<li>完成灰度、发布上线与线上观察。</li>
+</ul>
+
+
+<p>这种变化带来的最大收益，不是“一个人干了五个人的活”，而是<strong>把组织协作问题，重新降维成了个人决策与 Agent 执行问题</strong>。</p>
+
+<p>决策者和执行者合二为一之后，需求意图不需要经过三层转述，优先级不需要跨部门拉会对齐，从想法到上线之间的等待时间会被成倍压缩。</p>
+
+<h2>三. 一人 Builder 能否跑通，卡的不是模型，是私有领域知识</h2>
+
+<p>很多人会立刻质疑：一个人真的能搞定产品、设计、开发、测试和上线吗？这不就是在画“超级全栈”的饼吗？</p>
+
+<p>如果放在两年前，这确实不现实。但在今天，通用专业能力的门槛正在快速塌陷——写代码、画界面、写 SQL、配测试脚本，这些属于公开世界的通用知识，基础模型会越来越强、越来越便宜。</p>
+
+<p>真正卡住一人 Builder 模式的，从来不是模型会不会写某段 Java 或 React 代码，而是<strong>模型天生不可能知道的企业私有领域知识</strong>。</p>
+
+<p>举几个非常具体的例子：</p>
+
+<ul>
+<li>你们公司的云服务账号怎么划分，不同环境的权限边界在哪里；</li>
+<li>内部微服务架构、鉴权入口、数据表血缘和核心指标口径是什么；</li>
+<li>代码合入、灰度发布、监控告警、故障回滚的内部规范是什么；</li>
+<li>哪些历史模块碰不得，哪些业务规则踩过坑。</li>
+</ul>
+
+
+<p>这些东西不在任何公开预训练语料里，换再强的模型也猜不出来。</p>
+
+<p>所以，一人 Builder 的真正前提不是去招万中无一的“全能天才”，而是<strong>企业必须先把原本散落在产品、研发、测试、运维各自脑子里的私有领域知识，系统化沉淀成 Agent 可读、可调用、可校验的组织资产</strong>（比如仓库规范、Skill、MCP/CLI 工具、业务语义与数据口径、发布与回滚手册）。</p>
+
+<p>当 Agent 掌握了跨职能的私有领域知识，Builder 就不再需要自己背熟所有细节，而是站在完整知识底座之上，专注于业务判断和结果负责。</p>
+
+<h2>四. 公司的终局形态：Builder + Seller</h2>
+
+<p>顺着这条逻辑往公司层面推演，组织结构会变得极其简洁。未来一家 AI-Native 公司，核心可能只存在两类角色：<strong>Builder</strong> 和 <strong>Seller</strong>。</p>
+
+<ul>
+<li><strong>Builder</strong>：负责把产品和需求端到端做出来、稳定交付上线；</li>
+<li><strong>Seller</strong>：负责把产品卖出去，把价值变现。</li>
+</ul>
+
+
+<p>这里的 <strong>Seller</strong> 是一个广义概念，不只是传统意义上的销售，而是涵盖增长、投放、内容运营、品牌、渠道、客户成功等所有以“获取用户、促成转化、扩大收入”为目标的职能。</p>
+
+<p>为什么会收敛成这两极？因为公司创造价值最本质的闭环，本来就只有两件事：<strong>造出好东西</strong>，和<strong>把好东西卖给需要的人</strong>。</p>
+
+<p>过去在这两件事之间，长出了庞大的中层协调、项目排期、跨组对齐和信息搬运岗位，本质上是因为人的处理带宽有限，必须层层拆解、层层传话。当 Agent 接管了大量执行与信息整理工作，中间层存在的必要性大幅下降，组织自然向“交付”和“变现”两端收拢。</p>
+
+<h2>五. 落地前必须直面的三个现实边界</h2>
+
+<p>把愿景讲清楚容易，真要往 <code>Builder + Seller</code> 走，有三个工程与管理边界必须提前补齐，否则很快会失控：</p>
+
+<h3>1. 谁来维护“私有领域知识”和权限底座？</h3>
+
+<p>如果每个 Builder 都只顾着快步交付业务需求，云账号权限、CI 门禁、公共 Skill、数据口径很容易失修，最后变成各写各的、互相污染。</p>
+
+<p>现实落地中，即便取消了传统产研分工，依然需要把<strong>公共底座与领域知识治理</strong>作为明确职责（比如由少数 Platform Builder 负责，或将每次交付后的知识回写纳入完成标准）。底座不稳，一人 Builder 就会变成“一人制造线上事故”。</p>
+
+<h3>2. 没有独立 QA，怎样避免“自己写、自己测、自己上”的盲区？</h3>
+
+<p>取消测试岗位，不等于取消独立验证。只是把“由独立的人来把关”，切换成“由独立的机制来把关”：</p>
+
+<ul>
+<li>需求动工前必须有清晰的 Spec 和验收条件；</li>
+<li>实现之后引入独立的 Review Agent 或交叉检查，不让生成代码和评审使用同一套盲区上下文；</li>
+<li>按风险分级放行：低风险改动由 Builder 配合自动化门禁直接上线；涉及资金、核心权限、主数据变更的高风险改动，依然保留人工复核与回滚门禁。</li>
+</ul>
+
+
+<h3>3. 如何防止 Builder 和 Seller 之间长出“新的一堵墙”？</h3>
+
+<p>过去最痛苦的是产品和研发割裂，未来最容易出现的新问题，是 Builder 和 Seller 割裂——Builder 拿着 AI 高频交付了一堆自以为很酷的功能，Seller 却发现根本卖不动、用户不买单。</p>
+
+<p>解决方式是让两类角色共享同一套业务结果指标，并且打通反向数据回路：Seller 在一线拿到的客户拒绝理由、投放反馈、高频咨询问题，必须结构化沉淀回共享知识库，直接成为 Builder 下一轮迭代的输入。</p>
+
+<h2>六. 总结</h2>
+
+<p>从“钉钉流转需求”到“只剩 Builder 和 Seller”，我自己的最大体会是：<strong>不要用旧组织的框，去装新时代的能力。</strong></p>
+
+<p>如果一家公司今天已经开始实践 AI-Native，我建议按这个顺序往前推：</p>
+
+<ol>
+<li>先选一条边界清晰、风险可控的新业务或独立模块，试跑 1~2 名端到端 Builder，不再按旧岗位切分；</li>
+<li>强制要求每跑完一个需求，就把过程中涉及的权限、规范、口径和坑点沉淀进 Agent 可读的文档与 Skill；</li>
+<li>把质量校验做成自动化门禁和独立评审，而不是靠人肉盯流程；</li>
+<li>让 Builder 直接对接 Seller 的一线反馈与业务指标，用“卖不卖得出去”检验“造得好不好”。</li>
+</ol>
+
+
+<p>当私有领域知识沉淀到临界点，交接就会越来越少，职能会自然折叠。到那时，你不需要再设计复杂的群聊通知流转机制——因为从头到尾，就是同一个人在对结果负责。</p>
+]]></content>
+  </entry>
   
   <entry>
     <title type="html"><![CDATA[模型进步是红利，组织交付是能力：火山 FORCE 大会 Agent 主题观察]]></title>
@@ -1440,149 +1576,6 @@ return results.map(item =&gt; extractWhatMatters(item))
 <hr />
 
 <p>本文阅读基线为 2026 年 8 月 21 日，主要参考两个仓库当时的主干源码与文档：DeepSeek Harness <code>141eb6f</code>（<code>0.1.0-rc.8</code>）和 AgentScope Java <code>643905e</code>。关键资料包括 <a href="https://github.com/deepseek-ai/deepseek-harness/blob/141eb6fef83422698aef7a981029e843e8161534/docs/architecture.zh.md">DeepSeek Harness 架构</a>、<a href="https://github.com/deepseek-ai/deepseek-harness/blob/141eb6fef83422698aef7a981029e843e8161534/docs/agent-lifecycle.zh.md">Agent 生命周期</a>、<a href="https://github.com/deepseek-ai/deepseek-harness/blob/141eb6fef83422698aef7a981029e843e8161534/docs/tool-execution-pipeline.zh.md">工具执行流水线</a>、<a href="https://github.com/agentscope-ai/agentscope-java/blob/643905e6bfdaabae50264048f69d58a43628c64c/docs/v2/zh/docs/harness/architecture.md">AgentScope Harness 架构</a>、<a href="https://github.com/agentscope-ai/agentscope-java/blob/643905e6bfdaabae50264048f69d58a43628c64c/docs/v2/zh/docs/building-blocks/agent.md">AgentScope Agent</a> 与 <a href="https://github.com/agentscope-ai/agentscope-java/blob/643905e6bfdaabae50264048f69d58a43628c64c/agentscope-service/README_zh.md">AgentScope Service</a>。</p>
-]]></content>
-  </entry>
-  
-  <entry>
-    <title type="html"><![CDATA[从 Agent Readable 到 IM 群协作：我对企业 AI Native 改造的终局思考]]></title>
-    <link href="https://www.rowkey.cn/blog/2026/08/06/enterprise-ai-native-architecture-and-im-workspace/"/>
-    <updated>2026-08-06T11:28:00+08:00</updated>
-    <id>https://www.rowkey.cn/blog/2026/08/06/enterprise-ai-native-architecture-and-im-workspace</id>
-    <content type="html"><![CDATA[<p>最近一直在深度思考和实践“企业如何实现 AI Native”。</p>
-
-<p>在看了大量架构方案、也踩了不少落地坑之后，我越来越确信一件事：<strong>AI Native 绝不是买几个大模型账号，也不是强行造一个新系统给员工用。</strong></p>
-
-<p>如果脱离了企业的真实数据生态和员工的习惯路径，所谓的 AI Native 改造只是一场昂贵的“技术自嗨”。</p>
-
-<p>今天把最近关于 AI Native 落地的前提、短中期痛点、协同载体以及终局形态的思考梳理出来，供大家参考。</p>
-
-<!-- more -->
-
-
-<h2>一、企业级 AI Native 落地全景架构</h2>
-
-<p>在探讨具体协同载体之前，我们先拉高视角，看一张企业级 AI Native 落地全景架构图。</p>
-
-<p>整个架构从上到下分为应用场景层、能力解耦层、核心 Runtime 运行时以及底座资源支撑层：</p>
-
-<p><img src="//images/2026-08-06-enterprise-ai-native-architecture.png" alt="" /></p>
-
-<p>这张架构图体现了两个核心逻辑：
-1. <strong>能力解耦与治理（Skill/MCP Hub）</strong>：将数据、工具和系统能力标准化暴露，解决安全鉴权与复用问题。
-2. <strong>场景双轮驱动</strong>：既包含了研发侧的 Vibe Coding，也涵盖了全公司业务与职能形态的 Agent 化。</p>
-
-<p>后文讨论的所有“Agent Readable”、“IM 协同”以及“私有 Runtime”，本质上都是这张架构图在具体工程和组织管理中的落地延伸。</p>
-
-<hr />
-
-<h2>二、AI Native 的首要前提：解决 Agent Readable</h2>
-
-<p>绝大多数企业在喊 AI Native 时，第一步就卡住了。</p>
-
-<p>原因很简单：大模型虽然聪明，但它对企业内部的真实情况一无所知。</p>
-
-<p>企业要真正走向 AI Native，第一个关键基础设施不是选哪个模型，而是实现 <strong>Agent Readable（Agent 可读化）</strong>：</p>
-
-<ul>
-<li><strong>数据可读</strong>：数据库、数据仓库、日志、指标是否暴露成了 Agent 可领会的结构？</li>
-<li><strong>文档与知识可读</strong>：PRD、合同、FAQ、研发文档是否离散在各种乱七八糟的本地文件夹里？</li>
-<li><strong>系统与资源可读</strong>：企业的各种业务后台、HR 系统、财务系统、CI/CD 管道，是否有标准的 MCP Server 或 API 供 Agent 发现与调用？</li>
-</ul>
-
-
-<p><strong>只有企业的核心数据、知识与资源变成了 Agent 可以安全获取、读取和理解的形式，AI Native 的改造才有底座。</strong></p>
-
-<hr />
-
-<h2>三、冷静看效益：短期是成本，长期才是提效</h2>
-
-<p>很多人对 AI Native 抱有不切实际的幻想，认为一旦引入立刻就能全员提效。</p>
-
-<p>现实往往相反：<strong>短期内，AI Native 改造大概率是降效的。</strong></p>
-
-<p>引入新技术必然带来额外的成本：</p>
-
-<ul>
-<li><strong>学习成本</strong>：员工需要学习如何与 Agent 交互、如何撰写规范的 Prompt 和设计约束。</li>
-<li><strong>改造成本</strong>：系统 API 的 MCP 化改造、数据治理、安全与风控护栏的搭建。</li>
-<li><strong>磨合成本</strong>：人机协同流程中的摩擦与失控风险。</li>
-</ul>
-
-
-<p>管理者必须有清醒的认知：<strong>短期内我们在为“认知升级和工程基础设施”买单，长期来看，当 Agent 能够自主吞吐数据与执行流程时，指数级的提效才会真正爆发。</strong></p>
-
-<hr />
-
-<h2>四、为什么办公 IM 是 AI Native 的最佳协作载体？</h2>
-
-<p>最近观察到飞书、钉钉、企微等办公软件频繁调整组织架构和 AI 战略，这与我们探索的“企业 Workspace”方向完全吻合。</p>
-
-<p>未来企业真的需要为了 AI 专门再开发一套全新的协作平台吗？答案大概率是：<strong>不需要，甚至应该坚决避免。</strong></p>
-
-<p>重新造一个新平台，面临最大的阻力就是<strong>用户习惯路径的迁移</strong>。而钉钉/飞书/企微有着得天独厚的优势：</p>
-
-<ol>
-<li><strong>资源天然沉淀</strong>：企业的组织架构、文档、审批、知识库早已沉淀在上面，天然具备实现 Agent Readable 的基础。</li>
-<li><strong>零迁移阻力</strong>：员工早已习惯了每天在上面沟通和协同，不需要改变任何工作习惯。</li>
-<li><strong>天然的 Agent 学习场（群聊即 SOP）</strong>：
-
-<ul>
-<li>协作最好的形式可能就是<strong>群聊</strong>（正如海外企业在 Slack 中实现的那样）。</li>
-<li>传统企业写 SOP 是极其昂贵且容易过期的，但群聊历史天然是“带有上下文、有纠错过程、有结果验证”的真实表达。Agent 驻留在群里，只需观察群里的历史沟通，就能通过无感的 In-Context Learning 隐性学习到团队的业务 SOP 和规则，自然而然掌握这项技能。</li>
-</ul>
-</li>
-</ol>
-
-
-<hr />
-
-<h2>五、终局思考：私有大脑 + 标准 IM 接口</h2>
-
-<p>虽然用户界面不需要自研，但这并不意味着企业不需要自己的基础设施。</p>
-
-<p>从数据安全性、模型路由与 Runtime 多样性的角度来看，企业<strong>必须拥有私有的 Agent 运行与治理能力</strong>。</p>
-
-<p>因此，理想的终局形态是明确的解耦：<strong>UI 交互层归办公 IM，运行治理层（私有大脑）归企业自建。</strong></p>
-
-<ul>
-<li><strong>交互层（办公 IM）</strong>：提供人类最熟悉的 UI 和消息通道，零成本承载人机协同。</li>
-<li><strong>治理层（私有 Runtime）</strong>：承载真正的核心逻辑、私有模型路由（TokenHub）、代码沙箱隔离（Sandbox）以及自定义 MCP 工具链。</li>
-</ul>
-
-
-<p>试想这样一个未来的产研闭环场景：</p>
-
-<ol>
-<li><strong>需求提出</strong>：你在钉钉/飞书的项目协作群里，直接 <code>@产品经理 Agent</code>：“我们需要增加一个根据用户行为自动生成周报的功能。”</li>
-<li><strong>需求细化</strong>：产品经理 Agent 接到需求，在群里进行需求拆解与澄清，生成结构化 PRD，随后自动 <code>@研发 Agent</code>。</li>
-<li><strong>代码与部署</strong>：研发 Agent 分析需求、设计架构、编写代码，并通过 CI/CD 自动部署到测试环境，最后 <code>@产品经理 Agent</code> 验收。</li>
-<li><strong>验收上线</strong>：产品经理 Agent 完成验收，自动触发发布流程，并在群里汇报“已上线”。</li>
-</ol>
-
-
-<p>在这个过程中：</p>
-
-<ul>
-<li><strong>全流程透明</strong>：人类管理者和团队成员可以在群里看到所有的执行节点与进度。</li>
-<li><strong>随时介入</strong>：一旦 Agent 在任何一步偏离预期或遇到风险，人类可以随时 <code>@</code> 介入打断或修正。</li>
-<li><strong>闭环打通</strong>：完全打通了从需求到上线的产研全流程。</li>
-</ul>
-
-
-<hr />
-
-<h2>六、总结</h2>
-
-<p>总结来看，企业 AI Native 改造的底层主线已经非常清晰：</p>
-
-<ol>
-<li><strong>以 Agent Readable 为基石</strong>：搞好数据治理与能力暴露。</li>
-<li><strong>以成熟 IM 为协同界面</strong>：借力钉钉/飞书/企微，降低用户迁移门槛，用群聊作为 Agent 学习与交互的场。</li>
-<li><strong>以私有 Runtime 为安全大脑</strong>：保证数据安全、管控模型成本（TokenHub），并实现多 Agent 的群流转。</li>
-</ol>
-
-
-<p>打破幻想，扎实建设基础设施，才能真正拥抱 AI Native 的时代。</p>
 ]]></content>
   </entry>
   
