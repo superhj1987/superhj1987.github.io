@@ -4,7 +4,7 @@
   <title><![CDATA[Category: ai | HJ的技术杂谈]]></title>
   <link href="https://www.rowkey.cn/blog/categories/ai/atom.xml" rel="self"/>
   <link href="https://www.rowkey.cn/"/>
-  <updated>2027-01-01T08:31:17+00:00</updated>
+  <updated>2027-01-01T08:31:42+00:00</updated>
   <id>https://www.rowkey.cn/</id>
   <author>
     <name><![CDATA[HJ]]></name>
@@ -66,6 +66,8 @@
 
 <p>决策者和执行者合二为一之后，需求意图不需要经过三层转述，优先级不需要跨部门拉会对齐，从想法到上线之间的等待时间会被成倍压缩。</p>
 
+<p><img src="//images/2027-01-01-ai-native-builder-seller-03.png" alt="" /></p>
+
 <h2>三. 一人 Builder 能否跑通，卡的不是模型，是私有领域知识</h2>
 
 <p>很多人会立刻质疑：一个人真的能搞定产品、设计、开发、测试和上线吗？这不就是在画“超级全栈”的饼吗？</p>
@@ -90,6 +92,8 @@
 
 <p>当 Agent 掌握了跨职能的私有领域知识，Builder 就不再需要自己背熟所有细节，而是站在完整知识底座之上，专注于业务判断和结果负责。</p>
 
+<p><img src="//images/2027-01-01-ai-native-builder-seller-02.png" alt="" /></p>
+
 <h2>四. 公司的终局形态：Builder + Seller</h2>
 
 <p>顺着这条逻辑往公司层面推演，组织结构会变得极其简洁。未来一家 AI-Native 公司，核心可能只存在两类角色：<strong>Builder</strong> 和 <strong>Seller</strong>。</p>
@@ -105,6 +109,8 @@
 <p>为什么会收敛成这两极？因为公司创造价值最本质的闭环，本来就只有两件事：<strong>造出好东西</strong>，和<strong>把好东西卖给需要的人</strong>。</p>
 
 <p>过去在这两件事之间，长出了庞大的中层协调、项目排期、跨组对齐和信息搬运岗位，本质上是因为人的处理带宽有限，必须层层拆解、层层传话。当 Agent 接管了大量执行与信息整理工作，中间层存在的必要性大幅下降，组织自然向“交付”和“变现”两端收拢。</p>
+
+<p><img src="//images/2027-01-01-ai-native-builder-seller-04.png" alt="" /></p>
 
 <h2>五. 落地前必须直面的三个现实边界</h2>
 
