@@ -4,7 +4,7 @@
   <title><![CDATA[HJ的技术杂谈]]></title>
   <link href="https://www.rowkey.cn/atom.xml" rel="self"/>
   <link href="https://www.rowkey.cn/"/>
-  <updated>2026-12-31T16:40:55+00:00</updated>
+  <updated>2027-01-01T08:31:17+00:00</updated>
   <id>https://www.rowkey.cn/</id>
   <author>
     <name><![CDATA[HJ]]></name>
@@ -44,6 +44,8 @@
 <p>只要接力还在，排期等待、上下文切换、优先级错位就一定会存在。你把交接通知做得再精准，也只是在给旧时代的装配线抹润滑油。</p>
 
 <p>当 AI 已经能够辅助完成原型、视觉、前后端实现、自动化测试和发布脚本时，我们必须反过来问一个问题：既然单个人借助 Agent 就能走完全链路，为什么还要维持按工种切分的部门墙？</p>
+
+<p><img src="https://www.rowkey.cn/images/2027-01-01-ai-native-builder-seller-01.png" alt="" /></p>
 
 <h2>二. 产研合一：从多岗位接力，收敛为单一 Builder</h2>
 
